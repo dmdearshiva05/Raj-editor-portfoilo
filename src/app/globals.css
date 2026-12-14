@@ -1,0 +1,321 @@
+/* Hallmark · theme: custom · idea: "a cinematographer's page seen through the viewfinder" · vibe: "dark, warm tungsten, cinematic, exact" · paper: dark warm charcoal · accent: tungsten amber · faces: Archivo condensed, Manrope · signature: the portrait pulls focus as the brackets lock · nav: wordmark, links, hire button (requested) · footer: name and links · copy: verbatim */
+
+@import "tailwindcss";
+
+/* ── Tokens: the only place colours and faces are written ─────────────── */
+:root {
+  --ground: oklch(0.145 0.006 65);
+  --surface: oklch(0.183 0.008 65);
+  --raised: oklch(0.228 0.01 65);
+  --line: oklch(0.3 0.01 65);
+  --edge: oklch(0.56 0.012 65);
+  --ink: oklch(0.955 0.007 85);
+  --muted: oklch(0.748 0.012 75);
+  --accent: oklch(0.79 0.135 68);
+  --accent-hover: oklch(0.85 0.115 76);
+  --accent-ink: oklch(0.2 0.032 65);
+  --danger: oklch(0.76 0.14 28);
+  --scrim: oklch(0.1 0.006 65 / 0.93);
+  --shade: oklch(0.1 0.006 65 / 0.6);
+  --glow-warm: oklch(0.62 0.12 62 / 0.17);
+  --glow-cool: oklch(0.55 0.07 210 / 0.11);
+  --nav-h: 4.5rem;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+  --color-scrim: var(--scrim);
+  --color-shade: var(--shade);
+  --font-display: var(--font-archivo), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+  overflow-x: clip;
+  background: var(--ground);
+  color-scheme: dark;
+  scrollbar-color: var(--edge) var(--ground);
+}
+
+body {
+  overflow-x: clip;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+/* Film grain over the whole page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -120px;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(5) infinite;
+}
+
+/* ── Layout and type ──────────────────────────────────────────────────── */
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 86rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .section {
+    padding-block: clamp(5rem, 9vw, 8.5rem);
+  }
+
+  /* Film-title setting: condensed, heavy, capitals */
+  .title {
+    font-family: var(--font-display);
+    font-stretch: 64%;
+    font-weight: 820;
+    line-height: 1;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .title-section {
+    font-size: clamp(3.25rem, 8vw, 7rem);
+    line-height: 1.02;
+  }
+
+  .title-item {
+    font-stretch: 78%;
+    font-weight: 750;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    line-height: 1.12;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding-inline: 1.4rem;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 750;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s,
+      transform 0.25s var(--ease-out);
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+  .btn-ghost {
+    border-color: var(--edge);
+    color: var(--ink);
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    background: var(--ground);
+    color: var(--ink);
+    font-size: 1rem;
+  }
+  .field:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 0;
+    border-color: var(--accent);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+
+  /* Viewfinder corners: put four <i> inside a .corners element */
+  .corners {
+    position: absolute;
+    pointer-events: none;
+    color: var(--accent);
+  }
+  .corners > i {
+    position: absolute;
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 0 solid currentColor;
+  }
+  .corners > i:nth-child(1) {
+    left: 0;
+    top: 0;
+    border-width: 2px 0 0 2px;
+  }
+  .corners > i:nth-child(2) {
+    right: 0;
+    top: 0;
+    border-width: 2px 2px 0 0;
+  }
+  .corners > i:nth-child(3) {
+    left: 0;
+    bottom: 0;
+    border-width: 0 0 2px 2px;
+  }
+  .corners > i:nth-child(4) {
+    right: 0;
+    bottom: 0;
+    border-width: 0 2px 2px 0;
+  }
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────── */
+/* These start from a hidden or soft state and end at the element's own style,
+   so the page reads correctly even if scripts never run. */
+.rise {
+  animation: rise 0.9s var(--ease-out) backwards;
+}
+.pull-focus {
+  animation: pull-focus 1.5s var(--ease-out) 0.15s backwards;
+}
+.lock-focus {
+  animation: lock-focus 1.5s var(--ease-out) 0.25s backwards;
+}
+.drift {
+  animation: drift 22s ease-in-out infinite alternate;
+}
+.scroll-line::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 40%;
+  background: var(--accent);
+  animation: scroll-line 2.2s var(--ease-out) 1s 4 both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+@keyframes pull-focus {
+  from {
+    filter: blur(14px) brightness(0.6);
+    transform: scale(1.07);
+  }
+}
+@keyframes lock-focus {
+  0% {
+    opacity: 0;
+    transform: scale(1.7);
+    color: var(--ink);
+  }
+  45% {
+    opacity: 1;
+    color: var(--ink);
+  }
+  70% {
+    transform: scale(0.95);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translate3d(8%, 6%, 0) scale(1.12);
+  }
+}
+@keyframes scroll-line {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(250%);
+  }
+}
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-60px, 30px);
+  }
+  40% {
+    transform: translate(40px, -70px);
+  }
+  60% {
+    transform: translate(-30px, -40px);
+  }
+  80% {
+    transform: translate(70px, 50px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

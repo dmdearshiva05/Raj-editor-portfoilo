@@ -1,0 +1,2 @@
+Save your resume in this folder as:  resume.pdf
+Then restart the dev server (or redeploy). The "Download resume" buttons appear by themselves.
